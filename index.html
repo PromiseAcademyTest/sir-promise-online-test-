@@ -2,25 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071952">
+
   <title>SIR PROMISE ONLINE TEST</title>
+
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icon.png">
-<link rel="apple-touch-icon" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
 </head>
 
-<body style="margin:0;background:#071952;">
+<body style="margin:0;background:#071952;color:white;
+font-family:Arial;text-align:center;padding:50px 20px;">
+
+  <h1>SIR PROMISE ONLINE TEST</h1>
+  <p>WELCOME TO PROMISE ACADEMY</p>
+
+  <a href="https://script.google.com/macros/s/AKfycbyc2md1qlEgHiruACH7ngqJGN1mNDzNhx2uQ42rjr5lAKZrLvMbIddBW9ceW3RZrhK4/exec"
+     style="display:inline-block;background:#f5c542;
+     color:#071952;padding:15px 25px;border-radius:8px;
+     text-decoration:none;font-weight:bold;">
+     OPEN EXAMINATION
+  </a>
 
   <script>
-    window.location.replace(
-      "https://script.google.com/macros/s/AKfycbyc2md1qlEgHiruACH7ngqJGN1mNDzNhx2uQ42rjr5lAKZrLvMbIddBW9ceW3RZrhK4/exec"
-    );
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./service-worker.js");
+    }
   </script>
-
-  <p style="color:white;text-align:center;font-family:Arial;padding:20px;">
-    Opening SIR PROMISE ONLINE TEST...
-  </p>
 
 </body>
 </html>
