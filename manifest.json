@@ -1,0 +1,12 @@
+{
+  "id": "./",
+  "name": "SIR PROMISE ONLINE TEST",
+  "short_name": "SIR PROMISE CBT",
+  "description": "PROMISE ACADEMY Online Examination Platform",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071952",
+  "theme_color": "#071952"
+}
