@@ -1,20 +1,16 @@
 {
-  "id": "./",
   "name": "SIR PROMISE ONLINE TEST",
   "short_name": "SIR PROMISE",
-  "description": "PROMISE ACADEMY Online Examination Platform",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#071952",
   "theme_color": "#071952",
   "icons": [
     {
-      "src": "./icon.png",
+      "src": "./promise-icon.png",
       "sizes": "1024x1024",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     }
   ]
 }
