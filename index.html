@@ -4,10 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071952">
+
   <title>SIR PROMISE ONLINE TEST</title>
 
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./promise-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./promise-icon.png">
 
   <style>
     * {
@@ -23,6 +25,7 @@
       min-height: 100vh;
     }
 
+    /* SPLASH SCREEN */
     #splash {
       position: fixed;
       inset: 0;
@@ -69,6 +72,17 @@
       letter-spacing: 1px;
     }
 
+    .founder {
+      margin-top: 20px;
+      color: #ffffff;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .founder strong {
+      color: #f5c542;
+    }
+
     .loader {
       width: 220px;
       height: 6px;
@@ -91,6 +105,7 @@
       color: #f5c542;
     }
 
+    /* EXAMINATION HOME PAGE */
     #home {
       display: none;
       min-height: 100vh;
@@ -111,6 +126,7 @@
 
     #home p {
       margin-bottom: 25px;
+      line-height: 1.6;
     }
 
     .button {
@@ -121,10 +137,26 @@
       color: #071952;
       font-weight: bold;
       text-decoration: none;
+      transition: 0.3s;
     }
 
+    .button:hover {
+      background: white;
+      transform: scale(1.04);
+    }
+
+    .footer {
+      margin-top: 45px;
+      font-size: 12px;
+      color: #dce5ff;
+      line-height: 1.8;
+    }
+
+    /* ANIMATIONS */
     @keyframes loading {
-      to { width: 100%; }
+      to {
+        width: 100%;
+      }
     }
 
     @keyframes logoEntrance {
@@ -139,52 +171,122 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeOut {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+
+    .fade-out {
+      animation: fadeOut 0.8s ease forwards;
     }
   </style>
 </head>
 
 <body>
 
+  <!-- ANIMATED SPLASH SCREEN -->
   <div id="splash">
-    <img class="logo" src="./promise-icon.png" alt="Promise Academy Logo">
 
-    <div class="academy">PROMISE ACADEMY</div>
+    <img
+      class="logo"
+      src="./promise-icon.png"
+      alt="Promise Academy Logo"
+    >
 
-    <div class="title">SIR PROMISE ONLINE TEST</div>
+    <div class="academy">
+      PROMISE ACADEMY
+    </div>
 
-    <div class="welcome">WELCOME TO YOUR EXAMINATION PLATFORM</div>
+    <div class="title">
+      SIR PROMISE ONLINE TEST
+    </div>
+
+    <div class="welcome">
+      WELCOME TO YOUR EXAMINATION PLATFORM
+    </div>
+
+    <div class="founder">
+      FOUNDED BY<br>
+      <strong>COMRADE USMAN ISAAC PROMISE</strong>
+    </div>
 
     <div class="loader">
       <div class="progress"></div>
     </div>
 
-    <div class="loading-text">Preparing your examination...</div>
+    <div class="loading-text">
+      Preparing your examination...
+    </div>
+
   </div>
 
+  <!-- EXAMINATION LANDING PAGE -->
   <div id="home">
-    <img src="./promise-icon.png" alt="Promise Academy Logo">
+
+    <img
+      src="./promise-icon.png"
+      alt="Promise Academy Logo"
+    >
 
     <h1>SIR PROMISE ONLINE TEST</h1>
 
-    <p>Your examination platform is ready.</p>
+    <p>
+      Your examination platform is ready.<br>
+      Welcome to PROMISE ACADEMY.
+    </p>
 
-    <a class="button"
-       href="https://script.google.com/macros/s/AKfycbyc2md1qlEgHiruACH7ngqJGN1mNDzNhx2uQ42rjr5lAKZrLvMbIddBW9ceW3RZrhK4/exec">
-       OPEN EXAMINATION
+    <a
+      class="button"
+      href="https://script.google.com/macros/s/AKfycbyc2md1qlEgHiruACH7ngqJGN1mNDzNhx2uQ42rjr5lAKZrLvMbIddBW9ceW3RZrhK4/exec"
+    >
+      OPEN EXAMINATION
     </a>
+
+    <div class="footer">
+      FOUNDED BY<br>
+      <strong>COMRADE USMAN ISAAC PROMISE</strong><br>
+      PROMISE ACADEMY © 2026
+    </div>
+
   </div>
 
   <script>
+    // REGISTER SERVICE WORKER
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./service-worker.js")
-        .catch(error => console.log(error));
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => console.log("Service worker error:", error));
+      });
     }
 
+    // SPLASH SCREEN TRANSITION
     setTimeout(() => {
-      document.getElementById("splash").style.display = "none";
-      document.getElementById("home").style.display = "block";
+
+      const splash = document.getElementById("splash");
+      const home = document.getElementById("home");
+
+      splash.classList.add("fade-out");
+
+      setTimeout(() => {
+
+        splash.style.display = "none";
+        home.style.display = "block";
+        home.style.animation = "fadeIn 1s ease";
+
+      }, 800);
+
     }, 4000);
   </script>
 
