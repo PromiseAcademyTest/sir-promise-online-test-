@@ -1,345 +1,210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="theme-color" content="#071952">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>SIR PROMISE ONLINE TEST</title>
+<title>PROMISE ACADEMY</title>
 
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./promise-icon.png" type="image/png">
+<meta name="theme-color" content="#102a56">
+<meta name="description" content="Promise Academy Online Tutorial Portal">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #071952;
-      color: white;
-      min-height: 100vh;
-      min-height: 100svh;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    /* SPLASH SCREEN */
+body {
+  font-family: Arial, sans-serif;
+  background: #102a56;
+  color: white;
+  min-height: 100vh;
+}
 
-    #splash {
-      position: fixed;
-      inset: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      background: linear-gradient(145deg, #071952, #102e70);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 25px;
-      z-index: 10;
-      animation: fadeIn 1s ease;
-    }
+.screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 25px;
+  text-align: center;
+}
 
-    .splash-content {
-      width: 100%;
-      max-width: 500px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+.logo {
+  width: 135px;
+  height: 135px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 4px solid #f5b942;
+  margin-bottom: 20px;
+}
 
-    .logo {
-      width: 190px;
-      height: 190px;
-      max-width: 55vw;
-      max-height: 55vw;
-      object-fit: contain;
-      border-radius: 50%;
-      background: white;
-      padding: 5px;
-      box-shadow: 0 0 35px rgba(245,197,66,.5);
-      animation: logoEntrance 1.5s ease;
-    }
+h1 {
+  font-size: 29px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
 
-    .academy {
-      color: #f5c542;
-      font-size: clamp(25px, 7vw, 34px);
-      font-weight: 900;
-      margin-top: 25px;
-      letter-spacing: 2px;
-    }
+.gold {
+  color: #f5b942;
+}
 
-    .title {
-      font-size: clamp(19px, 5.5vw, 26px);
-      font-weight: bold;
-      margin-top: 16px;
-      line-height: 1.4;
-    }
+.tagline {
+  font-size: 14px;
+  margin-bottom: 30px;
+  color: #eee;
+}
 
-    .welcome {
-      font-size: clamp(13px, 3.8vw, 17px);
-      margin-top: 15px;
-      color: #dce5ff;
-      line-height: 1.6;
-    }
+.founder {
+  width: 175px;
+  height: 175px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  border: 5px solid #f5b942;
+  margin-bottom: 20px;
+  animation: appear 1s ease;
+}
 
-    .founder {
-      margin-top: 25px;
-      color: white;
-      font-size: clamp(14px, 4vw, 17px);
-      line-height: 1.9;
-    }
+.founder-name {
+  font-size: 19px;
+  font-weight: bold;
+  color: #f5b942;
+  margin-bottom: 8px;
+}
 
-    .founder strong {
-      color: #f5c542;
-      font-size: clamp(15px, 4.2vw, 19px);
-    }
+.position {
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
 
-    .loader {
-      width: min(300px, 85%);
-      height: 9px;
-      background: #263c72;
-      border-radius: 20px;
-      margin-top: 40px;
-      overflow: hidden;
-    }
+.loading-text {
+  font-size: 13px;
+  margin-top: 20px;
+}
 
-    .progress {
-      width: 0%;
-      height: 100%;
-      background: #f5c542;
-      border-radius: 20px;
-      animation: loading 4s linear forwards;
-    }
+.loader {
+  width: 45px;
+  height: 45px;
+  border: 5px solid #ffffff30;
+  border-top: 5px solid #f5b942;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
 
-    .loading-text {
-      margin-top: 15px;
-      font-size: 14px;
-      color: #f5c542;
-    }
+.progress {
+  width: 220px;
+  height: 7px;
+  background: #ffffff30;
+  border-radius: 20px;
+  overflow: hidden;
+}
 
-    /* HOME PAGE */
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: #f5b942;
+  animation: progress 5s linear forwards;
+}
 
-    #home {
-      display: none;
-      min-height: 100vh;
-      min-height: 100svh;
-      text-align: center;
-      padding: 55px 22px;
-      background: linear-gradient(145deg, #071952, #102e70);
-    }
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
 
-    #home .home-content {
-      width: 100%;
-      max-width: 500px;
-      margin: auto;
-    }
+@keyframes progress {
+  to { width: 100%; }
+}
 
-    #home img {
-      width: 160px;
-      height: 160px;
-      max-width: 50vw;
-      object-fit: contain;
-    }
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
 
-    #home h1 {
-      color: #f5c542;
-      font-size: clamp(25px, 7vw, 34px);
-      line-height: 1.4;
-      margin: 25px 0;
-    }
+.error {
+  display: none;
+  margin-top: 20px;
+  color: #ffd580;
+  font-size: 13px;
+}
 
-    #home p {
-      font-size: 18px;
-      line-height: 1.8;
-      margin-bottom: 35px;
-    }
-
-    .button {
-      display: inline-block;
-      width: min(100%, 340px);
-      padding: 19px 20px;
-      border-radius: 10px;
-      background: #f5c542;
-      color: #071952;
-      font-size: 19px;
-      font-weight: 900;
-      text-decoration: none;
-      box-shadow: 0 5px 20px rgba(0,0,0,.25);
-    }
-
-    .footer {
-      margin-top: 55px;
-      font-size: 15px;
-      color: #dce5ff;
-      line-height: 2;
-    }
-
-    .footer strong {
-      color: #f5c542;
-    }
-
-    /* ANIMATIONS */
-
-    @keyframes loading {
-      to { width: 100%; }
-    }
-
-    @keyframes logoEntrance {
-      from {
-        opacity: 0;
-        transform: scale(.5) rotate(-15deg);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) rotate(0);
-      }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes fadeOut {
-      from { opacity: 1; }
-      to { opacity: 0; }
-    }
-
-    .fade-out {
-      animation: fadeOut .8s ease forwards;
-    }
-
-    /* SMALL PHONE ADJUSTMENT */
-
-    @media (max-height: 650px) {
-      #splash {
-        padding: 12px;
-      }
-
-      .logo {
-        width: 125px;
-        height: 125px;
-      }
-
-      .academy {
-        margin-top: 12px;
-      }
-
-      .founder {
-        margin-top: 12px;
-      }
-
-      .loader {
-        margin-top: 20px;
-      }
-    }
-  </style>
+</style>
 </head>
 
 <body>
 
-  <!-- SPLASH SCREEN -->
+<div class="screen">
 
-  <div id="splash">
-    <div class="splash-content">
+  <img src="icon-512.png" class="logo" alt="Promise Academy">
 
-      <img
-        class="logo"
-        src="./promise-icon.png"
-        alt="Promise Academy Logo"
-      >
+  <h1>PROMISE <span class="gold">ACADEMY</span></h1>
 
-      <div class="academy">
-        PROMISE ACADEMY
-      </div>
+  <p class="tagline">
+    LEARN • PRACTICE • EXCEL
+  </p>
 
-      <div class="title">
-        SIR PROMISE ONLINE TEST
-      </div>
+  <img src="founder.png" class="founder"
+       alt="Comrade Usman Isaac Promise">
 
-      <div class="welcome">
-        WELCOME TO YOUR EXAMINATION PLATFORM
-      </div>
-
-      <div class="founder">
-        FOUNDED BY<br>
-        <strong>COMRADE USMAN ISAAC PROMISE</strong>
-      </div>
-
-      <div class="loader">
-        <div class="progress"></div>
-      </div>
-
-      <div class="loading-text">
-        Preparing your examination...
-      </div>
-
-    </div>
+  <div class="founder-name">
+    COMRADE USMAN ISAAC PROMISE
   </div>
 
-  <!-- EXAMINATION HOME PAGE -->
-
-  <div id="home">
-    <div class="home-content">
-
-      <img
-        src="./promise-icon.png"
-        alt="Promise Academy Logo"
-      >
-
-      <h1>SIR PROMISE ONLINE TEST</h1>
-
-      <p>
-        Welcome to PROMISE ACADEMY.<br>
-        Your examination platform is ready.
-      </p>
-
-      <a
-        class="button"
-        href="https://script.google.com/macros/s/AKfycbyc2md1qlEgHiruACH7ngqJGN1mNDzNhx2uQ42rjr5lAKZrLvMbIddBW9ceW3RZrhK4/exec"
-      >
-        OPEN EXAMINATION
-      </a>
-
-      <div class="footer">
-        FOUNDED BY<br>
-        <strong>COMRADE USMAN ISAAC PROMISE</strong><br>
-        PROMISE ACADEMY © 2026
-      </div>
-
-    </div>
+  <div class="position">
+    ADMIN / FOUNDER
   </div>
 
-  <script>
-    // REGISTER SERVICE WORKER
+  <div class="progress">
+    <div class="progress-bar"></div>
+  </div>
 
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js")
-          .catch(error => console.log(error));
-      });
-    }
+  <div class="loading-text">
+    Preparing Your Learning Environment...
+  </div>
 
-    // SPLASH SCREEN TRANSITION
+  <div class="loader"></div>
 
-    setTimeout(() => {
-      const splash = document.getElementById("splash");
-      const home = document.getElementById("home");
+  <div class="error" id="error">
+    Unable to open the portal.
+    Please check your internet connection.
+    <br><br>
+    <button onclick="openPortal()">OPEN PORTAL</button>
+  </div>
 
-      splash.classList.add("fade-out");
+</div>
 
-      setTimeout(() => {
-        splash.style.display = "none";
-        home.style.display = "block";
-        home.style.animation = "fadeIn 1s ease";
-      }, 800);
+<script>
 
-    }, 4000);
-  </script>
+const PORTAL_URL =
+"https://script.google.com/macros/s/AKfycbyr1UPvpfByH0Q7R1sYDuPDnHonaCBbuGyPJZpx7H14-gZd2kEqBjPr-VFAdsA3s2OuoQ/exec";
+
+function openPortal() {
+  window.location.href = PORTAL_URL;
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("service-worker.js")
+      .catch(error => console.log("Service worker error:", error));
+  });
+}
+
+setTimeout(openPortal, 5000);
+
+</script>
 
 </body>
-</html>
+</html> 
