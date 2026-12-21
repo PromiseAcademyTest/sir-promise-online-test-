@@ -1,16 +1,26 @@
 {
-  "name": "SIR PROMISE ONLINE TEST",
-  "short_name": "SIR PROMISE",
+  "id": "./",
+  "name": "PROMISE ACADEMY",
+  "short_name": "PROMISE ACADEMY",
+  "description": "Promise Academy Online Tutorial Portal",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#071952",
-  "theme_color": "#071952",
+  "orientation": "portrait",
+  "background_color": "#102a56",
+  "theme_color": "#102a56",
   "icons": [
     {
-      "src": "./promise-icon.png",
-      "sizes": "1024x1024",
-      "type": "image/png"
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
